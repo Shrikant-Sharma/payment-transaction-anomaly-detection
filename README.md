@@ -2,9 +2,9 @@
 
 > Statistical screening of public CMS Open Payments data: within-specialty outlier rules, an Isolation Forest beside them, a Tableau dashboard, and, since version 2, a prescribing layer on public Medicare Part D data with name matching measured against a key, data-quality monitors and a Databricks job.
 
-[![tests](https://github.com/Shrikant-Sharma/pharma-compliance-spend-analytics/actions/workflows/tests.yml/badge.svg)](https://github.com/Shrikant-Sharma/pharma-compliance-spend-analytics/actions/workflows/tests.yml)
+[![tests](https://github.com/Shrikant-Sharma/payment-transaction-anomaly-detection/actions/workflows/tests.yml/badge.svg)](https://github.com/Shrikant-Sharma/payment-transaction-anomaly-detection/actions/workflows/tests.yml)
 
-An independent project on public data. The repository keeps its first name, pharma-compliance-spend-analytics.
+An independent project on public data.
 
 **Status, November 30, 2026.** The notebooks' code (version 1, May 2026) is unchanged; the committed output files and three output cells of notebook 03 no longer show physicians' names. Version 2 adds the scripts in `pipeline/` and `databricks/`, 31 offline checks, 15 data-quality monitors and a limits section. I ran every version 2 step on my own Windows laptop on November 30, 2026, from fresh downloads of the public files: all 454 numbers and the 47,214-row target list of the November 23 build came out the same (`results/RUN_SUMMARY.md`). I then made the three open decisions ([DECISIONS.md](DECISIONS.md)), and the numbers below use them. The same day the job ran in Databricks Free Edition on Delta tables, matched my laptop to the claim, and stopped at its monitors when fed a halved file. Read [Limits](#limits) before any number here.
 
@@ -348,7 +348,7 @@ The downloads go to `data/prescribing/`, which is not committed. CMS republishes
 ## Repository Structure
 
 ```
-pharma-compliance-spend-analytics/
+payment-transaction-anomaly-detection/
 ├── notebooks/                      Version 1: 01 features and rules, 02 Isolation Forest, 03 PySpark
 ├── sql/snowflake_queries.sql       Version 1: the findings in Snowflake SQL
 ├── output/                         Version 1: feature tables (no names since Nov 30, 2026; notebook 01 rebuilds them) and figures
@@ -370,8 +370,8 @@ pharma-compliance-spend-analytics/
 ### 1. Clone and set up environment
 
 ```bash
-git clone https://github.com/Shrikant-Sharma/pharma-compliance-spend-analytics.git
-cd pharma-compliance-spend-analytics
+git clone https://github.com/Shrikant-Sharma/payment-transaction-anomaly-detection.git
+cd payment-transaction-anomaly-detection
 python -m venv .venv
 .venv\Scripts\activate   # Windows
 # source .venv/bin/activate  # macOS/Linux
