@@ -98,7 +98,8 @@ def gold(spark, t, args, settings):
     t.write(share(["specialty"]), "gold_share_by_specialty")
     t.write(share(["state"]), "gold_share_by_state")
     rule = settings["target_rule"]
-    floor = now.approxQuantile("class_claims", [rule["class_volume_at_least_percentile"] / 100], 0.0)[0]
+    share_at = rule["class_volume_at_least_percentile"] / 100
+    floor = now.select(F.percentile("class_claims", share_at)).first()[0]
     at_most = F.when(F.col("brand_claims") > 0, F.col("brand_share")).otherwise(F.lit(10.0) / (F.col("class_claims") + 10))
     t.write(now.withColumn("brand_share_at_most", at_most).filter((F.col("class_claims") >= floor) & (F.col("brand_share_at_most") <= rule["brand_share_at_most"]))
             .join(t.read("silver_brand_payments"), "npi", "left"), "gold_target_list")
