@@ -44,12 +44,17 @@ def best_match(person, block):
     return scored[0][0], top[0][3]
 
 
+def percentage(value):
+    return "undefined" if value is None else f"{value:.1%}"
+
+
 def score(matches, truth, in_file, cut):
     made = [(person, npi) for person, (s, npi) in matches.items() if s >= cut and npi is not None]
     right = sum(truth[person] == npi for person, npi in made)
     findable = sum(in_file.values())
     return {"cut_off": cut, "matches_made": len(made), "right": right, "wrong": len(made) - right,
-            "precision": right / len(made) if made else None, "recall": right / findable,
+            "precision": right / len(made) if made else None, "recall": right / findable if findable else None,
+            "findable": findable,
             "tied_and_left_unmatched": sum(1 for s, npi in matches.values() if s >= cut and npi is None)}
 
 
@@ -82,7 +87,8 @@ if __name__ == "__main__":
     chosen = c.SETTINGS["name_match_cut_off"]
     report = {"recipients_sampled": len(people), "really_in_the_prescriber_file": findable, "prescribers": int(len(pres)),
               "exact_name_and_state": {"matches_made": len(exact_made), "right": exact_right, "wrong": len(exact_made) - exact_right,
-                                       "precision": exact_right / len(exact_made), "recall": exact_right / findable,
+                                       "precision": exact_right / len(exact_made) if exact_made else None,
+                                       "recall": exact_right / findable if findable else None, "findable": findable,
                                        "names_shared_by_two_or_more_prescribers_in_a_state": sum(1 for v in exact_index.values() if len(v) > 1)},
               "by_cut_off": [score(matches, truth, in_file, cut) for cut in sorted(set(CUTS + [chosen]), reverse=True)], "chosen_cut_off": chosen}
     # what the fuzzy part adds over exact matching, and what it gets wrong
@@ -102,10 +108,10 @@ if __name__ == "__main__":
     e = report["exact_name_and_state"]
     md = ["# Matching people by name, measured against the NPI", "", f"{len(people):,} payment recipients were matched by name and state to {len(pres):,} prescribers. {findable:,} of them really are in the prescriber file, by NPI.", "",
           "| Rule | Matches made | Right | Wrong | Precision | Recall | Tied, left unmatched |", "|---|---|---|---|---|---|---|",
-          f"| Exact cleaned name and state, one candidate only | {e['matches_made']:,} | {e['right']:,} | {e['wrong']:,} | {e['precision']:.1%} | {e['recall']:.1%} | |"]
+          f"| Exact cleaned name and state, one candidate only | {e['matches_made']:,} | {e['right']:,} | {e['wrong']:,} | {percentage(e['precision'])} | {percentage(e['recall'])} | |"]
     for r in report["by_cut_off"]:
         mark = " (chosen)" if r["cut_off"] == chosen else ""
-        md.append(f"| Similarity at least {r['cut_off']:.2f}{mark} | {r['matches_made']:,} | {r['right']:,} | {r['wrong']:,} | {r['precision']:.1%} | {r['recall']:.1%} | {r['tied_and_left_unmatched']:,} |")
+        md.append(f"| Similarity at least {r['cut_off']:.2f}{mark} | {r['matches_made']:,} | {r['right']:,} | {r['wrong']:,} | {percentage(r['precision'])} | {percentage(r['recall'])} | {r['tied_and_left_unmatched']:,} |")
     md += ["", "Pairs the fuzzy rule found and exact matching missed (payment file / prescriber file, similarity): " + "; ".join(examples["found_only_by_fuzzy"]) + ".", "",
            "Pairs it got wrong: " + "; ".join(examples["wrong"]) + "."]
     (c.RESULTS / "name_matching.md").write_text("\n".join(md) + "\n", encoding="utf-8")
