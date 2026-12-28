@@ -1,4 +1,6 @@
-# The prescribing steps (pipeline/, databricks/) and the tests. Pinned to the versions the results were produced with (Python 3.13).
+# The prescribing steps (pipeline/, databricks/) and their tests.
+# The published results used PySpark 3.5.3. A full rerun on 3.5.8
+# reproduced all 15 checks in results/job_check.md.
 numpy==2.4.4
 pandas==2.3.3
 pyarrow==26.0.1
