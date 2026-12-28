@@ -117,8 +117,9 @@ def monitors(spark, t, args, settings):
     keys = ["Prscrbr_NPI", "Brnd_Name", "Gnrc_Name"]
     values = {"prescribing_rows_change": now.count() / before.count() - 1,
               "duplicate_prescriber_drug_rows": (now.count() - now.dropDuplicates(keys).count()) + (before.count() - before.dropDuplicates(keys).count()),
-              "npi_not_ten_digits": now.filter(~F.col("Prscrbr_NPI").rlike(r"^\d{10}$")).count(),
-              "rows_under_the_publication_floor": now.filter(F.col("Tot_Clms").cast("double") <= 10).count()}
+              "npi_not_ten_digits": now.filter(F.col("Prscrbr_NPI").isNull() | ~F.col("Prscrbr_NPI").rlike(r"^\d{10}$")).count(),
+              "rows_under_the_publication_floor": now.filter(F.col("Tot_Clms").cast("double").isNull()
+                                                        | (F.col("Tot_Clms").cast("double") <= 10)).count()}
     failed = []
     for m in config["monitors"]:
         if m["name"] in values:
