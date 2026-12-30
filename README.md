@@ -10,7 +10,7 @@ An independent project on public data.
 
 **Size.** Version 2 streams all 15,498,687 rows of the 2024 Open Payments general file and reads 412,675 Part D rows for 2024 and 390,726 for 2023. The whole version 2 run took 615 seconds on my laptop, 353 of them reading the payments file.
 
-**Main result (my run, November 30, 2026).** A brand's claims looked flat, down 3,984 from 2023 to 2024. Taken in a fixed order, that was two moves of about 400,000 claims: +404,498 as the drug class grew, and -418,889 as the brand's share of it fell from 22.2% to 20.0%.
+**Main result (my run, November 30, 2026).** A brand's claims looked flat, down 3,984 from 2023 to 2024. Taken in a fixed order, that was four moves: -167,366 from prescribers who left the file, +177,773 from prescribers new to it, +404,498 as the drug class grew, and -418,889 as the brand's share of it fell from 22.2% to 20.0%. The four add up to -3,984.
 
 **My decisions** ([DECISIONS.md](DECISIONS.md)): a target list of high-volume prescribers below the brand's national share of 20%; a name-match cut-off of 0.96, because a wrong match costs more than a missed one; and monitor limits set from five years of CMS totals.
 
