@@ -514,7 +514,7 @@ The question this answers: *"What do you do when Pandas isn't enough?"* This not
 
 ### What I learned in version 2
 
-- **A flat number can hide two large moves.** The brand's claims fell by 3,984. Taken in a fixed order, that was +404,498 from class growth and -418,889 from a falling share.
+- **A flat number can hide two large moves.** The brand's claims fell by 3,984. Taken in a fixed order, that was +404,498 from class growth and -418,889 from a falling share among the 221,336 prescribers in both years, with -167,366 and +177,773 from prescribers who left and joined.
 - **A perfect string match is not a perfect person match.** Exact name and state was wrong 43 times in 8,000, because two people in one state can share a name.
 - **A tighter block is not free.** Adding the city removed most wrong matches and lost one true match in seven, because people are paid at one address and prescribe at another.
 - **A limit needs history.** The limits I can defend best are the ones with five years of CMS totals behind them.
